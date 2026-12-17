@@ -1,0 +1,24 @@
+#batch-stamp-dialog {width:min(1050px,95vw);max-height:94vh;padding:18px;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-panel);color:var(--ui-text);margin:auto;overflow:auto}
+#batch-stamp-dialog::backdrop {background:#0009}
+#batch-stamp-dialog header {display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#batch-stamp-dialog h2 {font-size:19px;margin-right:auto}
+.bt-body {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.bt-preview {min-width:0;max-height:70vh;overflow:auto;background:var(--ui-bg);padding:12px;border-radius:8px}
+#bt-canvas {display:block;width:100%;height:auto;margin-top:10px}
+.bt-settings label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;font-size:12px}
+.bt-settings input[type=number] {width:85px}
+.bt-settings input,.bt-settings select,#bt-page {background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);padding:6px;border-radius:5px;max-width:180px}
+.bt-settings button {margin:7px 3px 0 0}
+#bt-status {font-size:12px;line-height:1.6;padding-top:10px}
+#bt-guide {padding:14px;background:var(--ui-selected);border:1px solid var(--ui-accent);border-radius:8px;margin-bottom:15px;line-height:1.8;font-size:13px}
+#batch-stamp-dialog [hidden] {display:none!important}
+@media(max-width:750px){.bt-body{grid-template-columns:1fr}.bt-preview{max-height:40vh}}
+/* Fit the whole page in the preview, including bottom-corner stamps. */
+#bt-canvas {width:auto;height:auto;max-width:100%;max-height:55vh;margin:10px auto}
+#btn-batch-stamp {color:var(--ui-text)}
+#bt-canvas {touch-action:none}
+.bt-tip {font-size:12px;line-height:1.6;color:var(--ui-muted)}
+#bt-scale {font-variant-numeric:tabular-nums;color:var(--ui-accent);font-weight:700}
+#bt-draw-area[aria-pressed=true] {background:var(--ui-accent);color:var(--ui-on-accent)}
+.layout-modern #btn-batch-stamp:before {--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M9 14V9a4 4 0 1 1 6 0v5M5 14h14v5H5zM3 22h18'/%3E%3C/svg%3E")!important}
+#bt-scale-slider {display:block;width:100%;max-width:none;margin:10px 0;accent-color:var(--ui-accent)}

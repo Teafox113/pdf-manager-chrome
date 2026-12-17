@@ -1,0 +1,25 @@
+/* Local main-document navigation; never changes page selection or edit history. */
+(() => {
+ const $=id=>document.getElementById(id),L=(zh,en)=>document.documentElement.lang==='en'?en:zh;
+ const button=document.createElement('button');button.id='btn-page-nav';button.type='button';button.setAttribute('aria-controls','page-nav');button.setAttribute('popovertarget','page-nav');button.setAttribute('aria-expanded','false');$('btn-size').after(button);
+ const panel=document.createElement('section');panel.id='page-nav';panel.popover='auto';panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','pn-title');panel.innerHTML='<h3 id="pn-title"></h3><p id="pn-position"></p><form id="pn-form"><label id="pn-label" for="pn-page"></label><div class="pn-row"><input id="pn-page" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><button id="pn-go" type="submit"></button></div></form><div class="pn-row"><button id="pn-prev" type="button"></button><button id="pn-next" type="button"></button></div><p id="pn-message" role="status" aria-live="polite"></p>';document.body.append(panel);
+ let cursor=null,timer=0;
+ const open=()=>panel.matches(':popover-open');
+ const blocked=()=>documentIO.busy||$('stamp-overlay').classList.contains('show')||!!document.querySelector('dialog:modal')||$('modal-overlay').classList.contains('show');
+ function current(){const index=state.mainPages.findIndex(p=>p.id===cursor),card=index>=0?$('left-thumbs').querySelector(`[data-idx="${index}"]`):null;if(card&&thumbIsVisible(card))return index;const visible=[...$('left-thumbs').querySelectorAll('.thumb-card')].find(c=>c._thumbVisible);return visible?Number(visible.dataset.idx):0;}
+ function selected(){return [...state.selectedMain].filter(i=>i>=0&&i<state.mainPages.length).sort((a,b)=>a-b);}
+ function sync(){const count=state.mainPages.length;button.disabled=!count||blocked();button.textContent=L('↗ 頁碼','↗ Pages');button.title=L('主文件頁碼導覽','Main document navigation');if(!open())return;if(!count||blocked()){panel.hidePopover();return;}const i=current(),s=selected();$('pn-title').textContent=L('主文件導覽','Main document navigation');$('pn-position').textContent=L(`第 ${i+1} / ${count} 頁 · 已選 ${s.length} 頁`,`Page ${i+1} / ${count} · ${s.length} selected`);$('pn-label').textContent=L(`跳至頁碼（1–${count}）`,`Go to page (1–${count})`);$('pn-go').textContent=L('前往','Go');$('pn-prev').textContent=L('‹ 上一個已選頁','‹ Previous selected');$('pn-next').textContent=L('下一個已選頁 ›','Next selected ›');$('pn-prev').disabled=!s.some(n=>n<i);$('pn-next').disabled=!s.some(n=>n>i);}
+ function jump(index){if(blocked()||!Number.isInteger(index)||index<0||index>=state.mainPages.length)return;const card=$('left-thumbs').querySelector(`[data-idx="${index}"]`);if(!card)return;cursor=state.mainPages[index].id;document.querySelectorAll('.pn-target').forEach(c=>c.classList.remove('pn-target'));card.classList.add('pn-target');card.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});$('pn-page').value=String(index+1);$('pn-message').textContent=L(`已定位第 ${index+1} 頁；原選取保持不變。`,`Located page ${index+1}; selection unchanged.`);sync();}
+ function place(){const r=button.getBoundingClientRect(),h=panel.getBoundingClientRect().height||280;panel.style.left=Math.max(8,Math.min(r.left,innerWidth-336))+'px';panel.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-h-8))+'px';}
+ button.onclick=e=>{e.preventDefault();if(button.disabled)return;if(open()){panel.hidePopover();return;}panel.showPopover();sync();place();$('pn-page').value=String(current()+1);$('pn-message').textContent='';$('pn-page').focus();$('pn-page').select();};
+ $('pn-form').onsubmit=e=>{e.preventDefault();const raw=$('pn-page').value.trim(),n=Number(raw);if(!/^\d+$/.test(raw)||!Number.isSafeInteger(n)||n<1||n>state.mainPages.length){$('pn-message').textContent=L(`請輸入 1–${state.mainPages.length} 的整數頁碼。`,`Enter a whole page number from 1 to ${state.mainPages.length}.`);$('pn-page').setAttribute('aria-invalid','true');return;}$('pn-page').removeAttribute('aria-invalid');jump(n-1);};
+ $('pn-page').oninput=()=>$('pn-page').removeAttribute('aria-invalid');
+ $('pn-prev').onclick=()=>{const i=current();jump(selected().filter(n=>n<i).at(-1));};$('pn-next').onclick=()=>{const i=current();jump(selected().find(n=>n>i));};
+ panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();panel.hidePopover();button.focus();}});
+ panel.addEventListener('toggle',()=>button.setAttribute('aria-expanded',String(open())));
+ $('left-thumbs').addEventListener('scroll',()=>{if(!open())return;clearTimeout(timer);timer=setTimeout(sync,100);},{passive:true});
+ window.addEventListener('resize',()=>{if(open())place();});
+ new MutationObserver(()=>{$('pn-message').textContent='';$('pn-page').removeAttribute('aria-invalid');sync();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(sync).observe($('stamp-overlay'),{attributes:true,attributeFilter:['class']});
+ window.VulpeditPageNav={sync};sync();
+})();

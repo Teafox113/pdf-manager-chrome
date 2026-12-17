@@ -1,0 +1,15 @@
+Vulpedit PDF Page Editor 0.3.19
+
+繁體中文
+• 新增繁中與英文離線 OCR，可辨識整頁或框選區域，逐行校對並複製。結果不會寫回 PDF。
+• 點選或反白相容的 PDF 原文即可修改，支援即時排版預覽、繁中補字與部分表格內換行。
+• 改善圖片方向、長頁合併與未套用文字的離開提醒。
+
+所有功能免費，安裝後首次啟動即可離線使用。原文編輯仍在開發中，支援程度因文件而異。請核對辨識結果，編輯後另存新檔。
+
+English
+• Recognize Traditional Chinese and English offline on a full page or a selected area. Review and copy text line by line. OCR does not change the PDF.
+• Click or highlight compatible PDF text to edit it in place, with live previews, fallback Traditional Chinese glyphs and reflow in supported table cells.
+• Improved image orientation, long-page merging and warnings for unapplied text changes.
+
+All features are free and work offline from first launch after installation. Original text editing is experimental and depends on the document. Check OCR results and save a copy after editing.

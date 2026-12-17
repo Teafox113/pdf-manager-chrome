@@ -1,0 +1,2 @@
+# Preserve exact pinned license/vendor bytes on every OS.
+* -text

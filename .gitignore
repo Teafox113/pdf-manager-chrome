@@ -1,0 +1,13 @@
+dist/
+__pycache__/
+*.pyc
+*.pdf
+*.docx
+*.zip
+*.log
+*.key
+*.pem
+.env*
+node_modules/
+test-results/
+local-test-files/

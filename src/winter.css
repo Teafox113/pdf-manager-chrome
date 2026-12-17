@@ -1,0 +1,25 @@
+:root[data-theme="winter"] {--ui-bg:#121b18;--ui-panel:#1c2d26;--ui-raised:#293b31;--ui-bar:#192820;--ui-text:#f1ebdd;--ui-muted:#adbdb2;--ui-accent:#e4bd78;--ui-on-accent:#231c10;--ui-border:#405349;--ui-hover:#30483a;--ui-selected:#3a4630;--ui-danger:#ffaba6;--ui-danger-bg:#462320}
+#winter-toggle{flex:0 0 34px;width:34px;height:34px;margin-left:auto;color:#e4bd78!important;background:transparent!important;border-color:transparent!important;padding:6px!important}
+#winter-toggle:hover,#winter-toggle[aria-pressed="true"]{background:#e4bd7814!important;border-color:#e4bd7866!important}
+#winter-toggle svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.layout-modern #toolbar #winter-toggle + .toolbar-output{margin-left:0}
+#winter-options{display:flex;flex-direction:column;gap:9px;border:0;border-left:1px solid var(--ui-border);padding:0 0 0 16px;margin:0;min-width:150px;font-size:12px}
+#winter-options legend{padding-bottom:8px;color:var(--ui-accent)}
+#winter-options label{display:flex;align-items:center;gap:6px}
+#winter-options small{max-width:190px;color:var(--ui-muted);line-height:1.5}
+.layout-modern #layout-settings{max-width:calc(100vw - 110px);max-height:75vh;overflow:auto;flex-wrap:wrap}
+[data-theme="winter"] #left-panel{position:relative;isolation:isolate;overflow:hidden}
+[data-theme="winter"] #left-panel::before{content:"";position:absolute;pointer-events:none;right:-95px;bottom:-55px;width:360px;height:min(600px,76vh);background:url('assets/winter-tree.png') bottom right/contain no-repeat;opacity:.53;z-index:-1}
+[data-theme="winter"] #left-thumbs{background:transparent}
+#winter-gifts-canvas,#winter-snow-canvas{position:fixed;pointer-events:none;z-index:100;contain:strict}
+#winter-snow-canvas{inset:0;z-index:104}
+#winter-gifts-canvas[hidden],#winter-snow-canvas[hidden]{display:none}
+[data-theme="winter"] #right-thumbs.winter-playground .empty-hint::after{content:attr(data-winter-hint);display:block;margin-top:18px;font-size:11px;color:var(--ui-muted);opacity:.65}
+@media(prefers-reduced-motion:reduce){[data-theme="winter"] #left-panel::before{opacity:.4}}
+:root:not([data-theme="winter"]) #winter-options{display:none}
+
+[data-theme="winter"] .vu-wordmark{position:relative;overflow:visible}
+[data-theme="winter"] .vu-wordmark::after{content:"✦";position:absolute;right:-7px;top:-5px;font:16px/1 Georgia,serif;letter-spacing:0;color:#e4bd78;text-shadow:0 0 7px #e4bd7838;pointer-events:none}
+#right-thumbs.winter-grabbing,#right-thumbs.winter-grabbing *{cursor:grabbing!important;user-select:none}
+
+#main.winter-grabbing,#main.winter-grabbing *{cursor:grabbing!important;user-select:none}

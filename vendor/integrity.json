@@ -1,0 +1,43 @@
+{
+  "pdf-lib.min.js": {
+    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+    "source": "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+  },
+  "html2canvas.min.js": {
+    "sha256": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
+    "source": "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+  },
+  "mammoth.browser.min.js": {
+    "sha256": "453c1c1416ddc5703e62ddb50acf251e52c128a5c05fd70b790f22df755d75d0",
+    "source": "mammoth 1.13.0; vendor-build/package-lock.json",
+    "patch_script": "vendor-build/build.cjs"
+  },
+  "pdf.min.mjs": {
+    "sha256": "eba23d865ce197f907611474d7f78db285f74c8f4ec14d16743bd2963b3008a2",
+    "source": "Pinned upstream v2.14.0-F artifact plus documented Chrome 0.1.1 local-only patches",
+    "upstream_sha256": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440",
+    "patch_script": "prepare_vendor.py"
+  },
+  "pdf.worker.js": {
+    "sha256": "7a28f1e9cad9f71f7515f51db210366c3b95eab4e0aeed53d8804fccd220591e",
+    "source": "Pinned upstream v2.14.0-F artifact plus documented Chrome 0.1.1 local-only patches",
+    "upstream_sha256": "c67f4cf54dc59e629e740f43cddcd0f23a0abc6edec52041a6e058c0c4964ec0",
+    "patch_script": "prepare_vendor.py"
+  },
+  "ocr/worker.min.js": {
+    "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "source": "npm tesseract.js@7.0.0"
+  },
+  "ocr/worker.min.js.LICENSE.txt": {
+    "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+    "source": "npm tesseract.js@7.0.0"
+  },
+  "ocr/tesseract-core-lstm.wasm.js": {
+    "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "source": "npm tesseract.js-core@7.0.0"
+  },
+  "ocr/models.js": {
+    "sha256": "cf361f418c814a1d0aacaf7c7cb3157f518e30edb478a3e2dae0d0f112088acc",
+    "source": "tessdata_fast 87416418657359cb625c412a48b6e1d6d41c29bd; base64 packaging only"
+  }
+}

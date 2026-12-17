@@ -1,0 +1,52 @@
+/* Local image properties; uses the existing document undo and rendering pipeline. */
+(() => {
+ const $=id=>document.getElementById(id),L=(a,b)=>I18N.language==='en'?b:a,host=$('stamp-overlay');
+ const tabs=document.createElement('div');tabs.id='object-property-tabs';tabs.setAttribute('role','tablist');tabs.innerHTML='<button type="button" id="property-text" role="tab" aria-controls="pe-text-toolbar">文字</button><button type="button" id="property-image" role="tab" aria-controls="image-properties">圖片</button><button type="button" id="property-shape" role="tab" aria-controls="shape-dialog">圖形</button>';host.append(tabs);
+ const panel=document.createElement('section');panel.id='image-properties';panel.hidden=true;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','property-image');
+ panel.innerHTML=`<h3 data-ip="圖片屬性|Image properties"></h3><p id="ip-empty" data-ip="請選取新增的圖片；雙擊圖片可開啟此面板。|Select an added image; double-click it to open this panel."></p><fieldset id="ip-fields"><p id="ip-source"></p><p id="ip-pixels"></p><p data-ip="位置與尺寸（pt），原點在頁面左下角|Position and size (pt), origin at bottom left"></p>${[['x','X'],['y','Y'],['width','寬度|Width'],['height','高度|Height']].map(([id,label])=>`<label><span data-ip="${label}"></span><input id="ip-${id}" type="number" step="0.1" min="0"></label>`).join('')}<label><input id="ip-lock" type="checkbox" checked><span data-ip="鎖定長寬比例|Lock aspect ratio"></span></label><label><span data-ip="不透明度|Opacity"></span><input id="ip-opacity" type="range" min="0" max="100" step="1"><output id="ip-opacity-value"></output></label><div class="ip-actions"><button type="button" id="ip-center-x" data-ip="水平置中|Center horizontally"></button><button type="button" id="ip-center-y" data-ip="垂直置中|Center vertically"></button></div><div id="ip-actions" class="ip-actions"></div></fieldset><p id="ip-error" role="status"></p>`;host.append(panel);
+ const effects=[['fxGray','灰階|Grayscale',0,100,0],['fxHue','色相|Hue',-180,180,0],['fxBrightness','亮度|Brightness',0,200,100],['fxContrast','對比|Contrast',0,200,100],['fxSaturation','飽和度|Saturation',0,200,100]];
+ const color=document.createElement('details');color.id='ip-color-adjustments';color.open=true;color.innerHTML='<summary data-ip="色彩調整|Color adjustments"></summary>'+effects.map(([key,label,min,max,value])=>`<label><span data-ip="${label}"></span><input type="range" id="ip-${key}" min="${min}" max="${max}" value="${value}" step="1"><output id="ip-${key}-value"></output></label>`).join('')+'<button type="button" id="ip-reset-effects" data-ip="重設色彩|Reset colors"></button>';$('ip-center-x').parentElement.before(color);
+ let mode='text',selected=null,expanded=false,lastDraft=null;
+ // Keep in-progress input intact when asynchronous rendering refreshes the inspector.
+ const pendingInputs=new Set();
+ panel.addEventListener('input',e=>{if(e.target.matches('input[type=number],input[type=range]'))pendingInputs.add(e.target);});
+ panel.addEventListener('change',e=>pendingInputs.delete(e.target),true);
+ panel.addEventListener('focusout',e=>{if(pendingInputs.delete(e.target))sync();});
+ const fieldValue=(id,value)=>{const el=$(id);if(!pendingInputs.has(el))el.value=value;};
+ const eligible=st=>!!st&&st.type==='image'&&!st.content;
+ const actions=[['flip-x','btn-stamp-flip-x','水平翻轉|Flip horizontally'],['flip-y','btn-stamp-flip-y','垂直翻轉|Flip vertically'],['crop','btn-stamp-crop','裁切|Crop'],['uncrop','btn-stamp-reset-crop','重設裁切|Reset crop'],['copy','pe-object-copy','複製|Duplicate'],['front','pe-object-front','移至最上層|Bring to front'],['back','pe-object-back','移至最底層|Send to back'],['delete','btn-stamp-del','刪除|Delete']];
+ for(const [id,target,label] of actions){const b=document.createElement('button');b.type='button';b.id='ip-'+id;b.dataset.ip=label;b.onclick=()=>{if(eligible(getActiveStamp()))$(target).click();sync();};$('ip-actions').append(b);}
+ function labels(){tabs.children[0].textContent=L('字','T');tabs.children[1].textContent=L('圖','I');tabs.children[2].textContent=L('形','S');['文字屬性|Text properties','圖片屬性|Image properties','圖形屬性|Shape properties'].forEach((v,i)=>{const a=v.split('|');tabs.children[i].title=L(...a);tabs.children[i].setAttribute('aria-label',L(...a));});panel.querySelectorAll('[data-ip]').forEach(el=>{const a=el.dataset.ip.split('|');el.textContent=L(a[0],a[1]||a[0]);});}
+ function show(next){if(next!=='text'&&pageEdit.draft&&!applyContentEditor())return;if(next!=='shape')window.VulpeditShapes?.cancel();mode=next;expanded=true;sync();}
+ function sync(){const st=getActiveStamp(),ok=eligible(st),modern=document.body.classList.contains('layout-modern');if(pageEdit.draft){mode='text';if(lastDraft!==pageEdit.draft)expanded=true;}lastDraft=pageEdit.draft;host.classList.toggle('properties-expanded',expanded);for(const el of tabs.children)el.setAttribute('aria-expanded',String(expanded&&el.id==='property-'+mode));
+  if(selected!==st?.id){pendingInputs.clear();selected=st?.id;if(st?.content&&st.content.kind!=='shape')mode='text';$('ip-error').textContent='';}
+  tabs.hidden=false;$('shape-dialog').hidden=mode!=='shape';host.classList.toggle('shape-inspector-open',mode==='shape');$('property-shape').setAttribute('aria-selected',String(mode==='shape'));if(mode==='shape')window.VulpeditShapes?.sync();host.classList.toggle('image-inspector-open',mode==='image');panel.hidden=mode!=='image';
+  $('property-text').setAttribute('aria-selected',String(mode==='text'));$('property-image').setAttribute('aria-selected',String(mode==='image'));
+  $('ip-empty').hidden=ok;$('ip-fields').hidden=!ok;$('ip-fields').disabled=!ok||documentIO.busy||pageEdit.busy;panel.querySelectorAll('input').forEach(el=>el.disabled=stampEditor.cropMode);
+  if(!ok)return;
+  $('ip-source').textContent=st.sourceName||L('剪貼簿圖片','Clipboard image');$('ip-pixels').textContent=`${st.naturalW} × ${st.naturalH} px`;
+  for(const key of ['x','y','width','height'])fieldValue('ip-'+key,String(Math.round(st[key]*100)/100));
+  for(const [key,,, ,fallback] of effects){fieldValue('ip-'+key,st[key]??fallback);$('ip-'+key+'-value').value=$('ip-'+key).value+(key==='fxHue'?'°':'%');}$('ip-reset-effects').disabled=stampEditor.cropMode;$('ip-lock').checked=st.lockAspect!==false;fieldValue('ip-opacity',Math.round((st.opacity??1)*100));$('ip-opacity-value').value=$('ip-opacity').value+'%';
+  for(const [id,target] of actions)$('ip-'+id).disabled=$(target).disabled||(stampEditor.cropMode&&id!=='crop');$('ip-crop').textContent=stampEditor.cropMode?L('完成裁切','Finish crop'):L('裁切','Crop');$('ip-center-x').disabled=$('ip-center-y').disabled=stampEditor.cropMode;
+ }
+ function change(key,value){const st=getActiveStamp(),s=stampEditor.pageSize;if(!eligible(st)||!s||documentIO.busy||pageEdit.busy||stampEditor.cropMode)return;
+  const next={};value=Number(value);if(!Number.isFinite(value)){sync();return;}
+  if(effects.some(e=>e[0]===key)){const spec=effects.find(e=>e[0]===key);next[key]=Math.max(spec[2],Math.min(spec[3],value));}
+  else if(key==='opacity')next.opacity=Math.max(0,Math.min(1,value/100));
+  else if(key==='lockAspect')next.lockAspect=!!value;
+  else if(key==='x'||key==='y')next[key]=Math.max(0,Math.min((key==='x'?s.width-st.width:s.height-st.height),value));
+  else {if(value<=0){sync();$('ip-error').textContent=L('尺寸必須大於零。','Size must be greater than zero.');return;}let w=key==='width'?value:st.width,h=key==='height'?value:st.height;
+   if(st.lockAspect!==false){const ratio=st.width/st.height;if(key==='width')h=w/ratio;else w=h*ratio;const scale=Math.min(1,(s.width-st.x)/w,(s.height-st.y)/h);w*=scale;h*=scale;}
+   next.width=Math.min(w,s.width-st.x);next.height=Math.min(h,s.height-st.y);
+  }
+  if(Object.keys(next).every(k=>st[k]===next[k]))return;snapshotForUndo();Object.assign(st,next);invalidateStampPage();renderStampOverlays();sync();
+ }
+ for(const key of ['x','y','width','height'])$('ip-'+key).addEventListener('change',e=>{if(e.target.value.trim()===''){sync();return;}change(key,e.target.value);});
+ $('ip-opacity').addEventListener('input',e=>$('ip-opacity-value').value=e.target.value+'%');$('ip-opacity').addEventListener('change',e=>change('opacity',e.target.value));$('ip-lock').onchange=e=>change('lockAspect',Number(e.target.checked));
+ $('ip-center-x').onclick=()=>change('x',(stampEditor.pageSize.width-getActiveStamp().width)/2);$('ip-center-y').onclick=()=>change('y',(stampEditor.pageSize.height-getActiveStamp().height)/2);
+ for(const [key] of effects){$('ip-'+key).addEventListener('input',e=>{$('ip-'+key+'-value').value=e.target.value+(key==='fxHue'?'°':'%');const st=getActiveStamp(),im=document.querySelector('.stamp-item.active img');if(eligible(st)&&im)im.style.filter=stampImageFilter({...st,[key]:Number(e.target.value)});});$('ip-'+key).addEventListener('change',e=>change(key,e.target.value));}
+ $('ip-reset-effects').onclick=()=>{const st=getActiveStamp();if(!eligible(st)||stampEditor.cropMode||pageEdit.busy||documentIO.busy)return;if(effects.every(([k,,,,v])=>(st[k]??v)===v))return;snapshotForUndo();effects.forEach(([k,,,,v])=>st[k]=v);invalidateStampPage();renderStampOverlays();};
+ function fold(){expanded=false;window.VulpeditShapes?.cancel();sync();}function toggle(next){if(expanded&&mode===next){fold();return;}show(next);}$('property-text').onclick=()=>toggle('text');$('property-image').onclick=()=>toggle('image');$('property-shape').onclick=()=>{if(expanded&&mode==='shape'){fold();return;}const st=getActiveStamp();window.VulpeditShapes?.open(st?.content?.kind==='shape'?st.content:null,st?.content?.kind==='shape'?st.id:null);};
+ new MutationObserver(()=>{if(!host.classList.contains('show')&&expanded)fold();}).observe(host,{attributes:true,attributeFilter:['class']});window.VulpeditImageInspector={sync,show,open(){if(eligible(getActiveStamp()))show('image');}};
+ tabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const a=[...tabs.children],i=a.indexOf(document.activeElement),n=a[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click();});new ResizeObserver(()=>host.style.setProperty('--properties-top',Math.max(54,$('stamp-toolbar').getBoundingClientRect().bottom-host.getBoundingClientRect().top)+'px')).observe($('stamp-toolbar'));const prior=window.syncLayoutInspector;window.syncLayoutInspector=()=>{prior?.();sync();};new MutationObserver(()=>{labels();sync();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();sync();
+})();

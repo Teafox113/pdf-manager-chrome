@@ -1,0 +1,312 @@
+{
+  "mammoth": "1.13.0",
+  "bundle_sha256": "453c1c1416ddc5703e62ddb50acf251e52c128a5c05fd70b790f22df755d75d0",
+  "lock_sha256": "32c40cd3412c8c32fcb87d616a7f9ce4490f9057e9c5e08727557f24582eac91",
+  "components": [
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.8.15",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/@xmldom__xmldom-0.8.15/LICENSE",
+          "sha256": "4da724fc305d81606b245b324d4d2586916b9d248b23d82183df753ace0fdf71"
+        }
+      ]
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/base64-js-1.5.1/LICENSE",
+          "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+        }
+      ]
+    },
+    {
+      "name": "browser-resolve",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/browser-resolve-2.0.0/LICENSE",
+          "sha256": "0e91be39cb38da2972a6e0649dcd4e8a49595996b3ab4b04e72ef9ea71de9079"
+        }
+      ]
+    },
+    {
+      "name": "buffer",
+      "version": "5.2.1",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/buffer-5.2.1/LICENSE",
+          "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+        }
+      ]
+    },
+    {
+      "name": "dingbat-to-unicode",
+      "version": "1.0.2",
+      "declared_license": "BSD-2-Clause",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/dingbat-to-unicode-1.0.2/LICENSE",
+          "sha256": "1013cef4b629a3c7eaf737c110fb5bebbf3abbc16e154d769468d71c3653fa37"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "version": "3.3.0",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/events-3.3.0/LICENSE",
+          "sha256": "631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599"
+        }
+      ]
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "declared_license": "BSD-3-Clause",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/ieee754-1.2.1/LICENSE",
+          "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+        }
+      ]
+    },
+    {
+      "name": "immediate",
+      "version": "3.0.6",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/immediate-3.0.6/LICENSE.txt",
+          "sha256": "809e66de579fb7d92503848bbe6d1f348f4f6521a71e5d294fe7cc0c87a3b4ff"
+        }
+      ]
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "declared_license": "ISC",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/inherits-2.0.4/LICENSE",
+          "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+        }
+      ]
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.2",
+      "declared_license": "(MIT OR GPL-3.0-or-later)",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/jszip-3.10.2/LICENSE.markdown",
+          "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+        }
+      ]
+    },
+    {
+      "name": "lie",
+      "version": "3.3.0",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/lie-3.3.0/license.md",
+          "sha256": "5c81b0caa98593408b03125efa25efe622341ed87ae55561968828cd887d64a4"
+        }
+      ]
+    },
+    {
+      "name": "lop",
+      "version": "0.4.2",
+      "declared_license": "BSD-2-Clause",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/lop-0.4.2/LICENSE",
+          "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+        }
+      ]
+    },
+    {
+      "name": "mammoth",
+      "version": "1.13.0",
+      "declared_license": "BSD-2-Clause",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/mammoth-1.13.0/LICENSE",
+          "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+        }
+      ]
+    },
+    {
+      "name": "option",
+      "version": "0.2.4",
+      "declared_license": "BSD-2-Clause",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/option-0.2.4/LICENSE",
+          "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+        }
+      ]
+    },
+    {
+      "name": "pako",
+      "version": "1.0.11",
+      "declared_license": "(MIT AND Zlib)",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/pako-1.0.11/LICENSE",
+          "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+        }
+      ]
+    },
+    {
+      "name": "process",
+      "version": "0.11.10",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/process-0.11.10/LICENSE",
+          "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
+        }
+      ]
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/readable-stream-3.6.2/LICENSE",
+          "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+        }
+      ]
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/safe-buffer-5.2.1/LICENSE",
+          "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+        }
+      ]
+    },
+    {
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/setimmediate-1.0.5/LICENSE.txt",
+          "sha256": "c4b4ad3a5746f1f5249a6dd90396ec519264e1bb02e01e48a6522c48a3a97cb4"
+        }
+      ]
+    },
+    {
+      "name": "stream-browserify",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/stream-browserify-3.0.0/LICENSE",
+          "sha256": "96e5193183476a03da6667d217ce14110191d26ee105338086e94339edf40d5a"
+        }
+      ]
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.4.0",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/string_decoder-1.4.0/LICENSE",
+          "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+        }
+      ]
+    },
+    {
+      "name": "timers-browserify",
+      "version": "1.4.2",
+      "declared_license": [
+        {
+          "type": "MIT",
+          "url": "https://github.com/jryans/timers-browserify/blob/master/LICENSE.md"
+        }
+      ],
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/timers-browserify-1.4.2/LICENSE.md",
+          "sha256": "d5f14c3258420dfe5a3b641a143d6e6dd90eabb5962244d937e25699c3a45ec9"
+        }
+      ]
+    },
+    {
+      "name": "underscore",
+      "version": "1.13.8",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/underscore-1.13.8/LICENSE",
+          "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+        }
+      ]
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/util-deprecate-1.0.2/LICENSE",
+          "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+        }
+      ]
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "10.1.1",
+      "declared_license": "MIT",
+      "scope": "current DOCX browser runtime",
+      "files": [
+        {
+          "path": "licenses/docx-runtime/xmlbuilder-10.1.1/LICENSE",
+          "sha256": "8ad16994acb18814fcd2ff6d0b559906b842047b995baf33fd0c55e4d24cbac8"
+        }
+      ]
+    }
+  ]
+}

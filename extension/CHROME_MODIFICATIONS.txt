@@ -1,0 +1,76 @@
+2026-12-07: Add project-owned original-text selection/search/copy and strict ASCII standard-font replacement preserving text streams; preview, bounds checks, atomic commit, and unsupported-content guidance. No new dependencies or permissions.
+2026-12-04: 0.3.17 development: resolve inert named PDF destinations with bounded name-tree traversal; reject ambiguous, cyclic, missing and unsafe targets. No additional dependencies or permissions.
+2026-12-04: Add offline blank pages and editable batch page numbers/headers/footers, bounded preparation, atomic cancellation and one-step undo. No new dependencies.
+2026-12-04: Add local main-document page jump and previous/next selected-page navigation; preserve selection/history and isolate input keys.
+2026-12-04: Cancel superseded thumbnail RenderTasks and image waits; stop stale stamp composition; reject failed image decoding instead of leaving occupied slots.
+2026-12-04: Keep thumbnail cards during resolution changes; reuse intersection visibility; preserve page anchors and selections; release old canvases.
+2026-12-04: Preserve pending image property inputs across asynchronous inspector refresh. No new dependencies or permissions.
+Vulpedit Chrome fork 0.3.16, 2026-12-03, upstream PDF Manager v2.14.0-F.
+Third-party copyright/license texts remain in THIRD_PARTY_NOTICES.txt and licenses/.
+PDF.js 6.5.438 main module is modified: cross-origin Blob script wrapper replaced
+with packaged chrome-extension URL validation; automatic worker and fake-worker
+fallback disabled. The application always supplies its own real packaged Worker.
+Worker retains the upstream classic-worker adaptation and in-memory resources;
+its unused dynamic JavaScript decoder import is replaced by an explicit error.
+All 186 resource bytes, parser/renderer/codec implementations are unchanged.
+WASM support is required, as in the original offline version.
+Patches are reproducible from pinned originals using prepare_vendor.py.
+pdf-lib and html2canvas remain byte-identical to their pinned versions.
+Project-owned scripts use static event listeners and packaged resource URLs.
+DOCX HTML is filtered; clipboard read permission is optional and user initiated.
+Icons are project-created geometric artwork.
+Project-owned code is proprietary freeware under LICENSE.txt. Third-party rights remain independent.
+Version 0.1.2 adds an offline Terms page linked from About; runtime libraries unchanged.
+
+DOCX: Mammoth 1.13.0 rebuilt from locked npm dependencies using vendor-build/build.cjs.
+JSZip browser mapping uses source instead of its prebuilt bundle. Unused Underscore
+dynamic templates and setImmediate string callbacks fail closed; no JS unsafe-eval.
+See licenses/docx-runtime.json for current bundled versions and full notices.
+Legacy license records remain preserved and do not imply active execution.
+
+0.3.4: DOCX conversion runs in one terminable packaged Worker per import.
+Mammoth ZIP reader has a documented local streamed-byte budget patch in
+vendor-build/docx-budget-prefix.js. Image headers checked before HTML decode;
+DOCX-only input, decompression, output and preview budgets; PDF limits unchanged.
+
+0.3.5: distant thumbnail canvas/image pixels released while card DOM, aspect
+ratio and selection remain. Local lazy re-render on return; no new dependency.
+
+0.3.6: targeted thumbnail card updates after rotation, page editor close and
+batch stamp; structural operations retain full rebuild. No new dependencies.
+
+0.3.7: tool rail is the only layout. Legacy layout preference and both
+layout switches removed; themes and thumbnail-priority preference retained.
+
+0.3.8: selected object copy/paste uses native clipboard events and a per-session
+opaque token. Object snapshot stays in memory; no new clipboard permissions.
+Text fields retain native editing. Pasted objects have new IDs and undo history.
+
+0.3.9: reuse a PDFObjectCopier per source/destination pair during export;
+clone mutable per-page containers to isolate added edits. No new dependencies.
+
+0.3.9 follow-up: defer page painting until the pinned PDF.js render task has
+received its complete operator list. Per-page asynchronous gate preserves
+Worker parsing, cancellation and render pooling; vendor files unchanged.
+
+0.3.10: crop paper presets and shared editable color palettes stored locally.
+Project-owned UI, no new dependencies or permissions.
+
+0.3.11: shared visible drop boundary for page reorder/source insertion;
+gaps accept drops, multi-selection and undo retained. No new permissions.
+
+0.3.12: single-page copy/paste via native clipboard events and a session token.
+Page snapshot stays in memory; independent IDs and mutable stamp data, shared
+immutable PDF bytes, focus/modal/busy guards. No new permissions.
+
+Uniform-color shape PNG exports extend visible RGB into zero-alpha samples before pdf-lib embedding to avoid viewer soft-mask interpolation fringes. Alpha and visible samples remain unchanged.
+
+0.3.15: Drag Christmas gifts through the thick divider grip onto tree junctions, or toss them over the wall. More ornaments brighten the treetop star. Gifts have varied bounce and may dissolve into golden lines after a hard landing. Refined hidden hooks, snap indicators and initial snowfall visibility. No new dependencies or permissions.
+
+0.3.16: Export JPEG images with default or custom filenames, all/selected/ranged pages, DPI and quality controls, preview and multi-page ZIP. Keeps the document and undo history intact, fully offline. Christmas tree updated to 83 owner-arranged hanging points. No new dependencies or permissions.
+
+0.3.17: Project-owned original text selection and restricted text-layer replacement; unified stamp workflow with explicit scopes and vector PDF stamp-page selection. Conservative unsupported-source rejection. No new dependencies, permissions or remote resources.
+
+0.3.19: Offline OCR adapter uses unmodified Tesseract.js 7.0.0 worker and core. Official eng/chi_tra tessdata_fast bytes are base64-packaged for a local-only worker fetch adapter; no external fetch, no persistent OCR cache. All upstream notices retained.
+
+0.3.19: Inline PDF editing, bounded paragraph flow and local Chinese glyph support. Vu TC Assist (derived from Noto Sans TC 2.004, static weight 400, renamed subset, modified storage and PDF embedding). The font and its derivatives remain under the SIL Open Font License 1.1.

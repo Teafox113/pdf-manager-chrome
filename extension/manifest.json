@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Vulpedit PDF Page Editor",
+  "version": "0.3.19",
+  "version_name": "0.3.19",
+  "description": "提供快速簡易的 PDF 頁面整理功能：在本機分頁、編輯、旋轉及合併 PDF，插入圖片與 DOCX、新增文字和印章；安裝後首次啟動即可離線使用。",
+  "minimum_chrome_version": "156",
+  "action": {
+    "default_title": "開啟 Vulpedit PDF Page Editor"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "optional_permissions": [
+    "clipboardRead"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; frame-src 'self' about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

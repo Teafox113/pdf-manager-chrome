@@ -1,0 +1,313 @@
+{
+  "version": "0.3.19",
+  "core_commit": "acffef2b66eb44a31df297e11d905f4b39001068",
+  "worker_commit": "42eae669e4b3a66429d8516f078912cc747a89df",
+  "models": {
+    "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "files": [
+      {
+        "name": "eng.traineddata",
+        "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "bytes": 4113088
+      },
+      {
+        "name": "chi_tra.traineddata",
+        "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_tra.traineddata",
+        "sha256": "529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b",
+        "bytes": 2366642
+      },
+      {
+        "name": "LICENSE",
+        "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "buffer",
+      "version": "6.0.3",
+      "source": "https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz",
+      "integrity": "sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/buffer/LICENSE",
+          "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+        }
+      ]
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "source": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/base64-js/LICENSE",
+          "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+        }
+      ]
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "source": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+      "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/ieee754/LICENSE",
+          "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+        }
+      ]
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.2.1",
+      "source": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.2.1.tgz",
+      "integrity": "sha512-8Sb3veuYCyrZL+VBt9LJfZjLUPWVvqn8tG28VqYNFCo43KHcKuq+b4EiXGeuaLAQWL2YmyDgMp2aSpH9JHsEQg==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/idb-keyval/LICENCE",
+          "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565"
+        }
+      ]
+    },
+    {
+      "name": "zlibjs",
+      "version": "0.3.1",
+      "source": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz",
+      "integrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/zlibjs/LICENSE",
+          "sha256": "131afe3f7bdce1698beb292fb8de1a968de01bce876122a60ef5db230471c866"
+        }
+      ]
+    },
+    {
+      "name": "bmp-js",
+      "version": "0.1.0",
+      "source": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz",
+      "integrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/bmp-js/LICENSE",
+          "sha256": "9f165f5bd2b462122cacb8c6dc32028be1abb4d8ad0322e9a332f30b2ebdb833"
+        }
+      ]
+    },
+    {
+      "name": "is-url",
+      "version": "1.2.4",
+      "source": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz",
+      "integrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/is-url/LICENSE-MIT",
+          "sha256": "80957b522b0ea4ce24290953d74d818220c804d1f42cad02b8d7da1c12ce1fc1"
+        }
+      ]
+    },
+    {
+      "name": "regenerator-runtime",
+      "version": "0.13.11",
+      "source": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+      "integrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/regenerator-runtime/LICENSE",
+          "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+        }
+      ]
+    },
+    {
+      "name": "wasm-feature-detect",
+      "version": "1.8.0",
+      "source": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.8.0.tgz",
+      "integrity": "sha512-zksaLKM2fVlnB5jQQDqKXXwYHLQUVH9es+5TOOHwGOVJOCeRBCiPjwSg+3tN2AdTCzjgli4jijCH290kXb/zWQ==",
+      "files": [
+        {
+          "path": "licenses/ocr-bundled/wasm-feature-detect/LICENSE",
+          "sha256": "bcf29b4fd3ec2cb5f9d40a0866da446f6da62170d2ccedf4aeca9cf9406dd20c"
+        }
+      ]
+    },
+    {
+      "name": "giflib",
+      "commit": "fa37672085ce4b3d62c51627ab3c8cf2dda8009a",
+      "files": [
+        {
+          "path": "licenses/ocr-core/giflib/COPYING",
+          "source": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING",
+          "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+        }
+      ]
+    },
+    {
+      "name": "leptonica",
+      "commit": "4af068b56a9674da915debea4ed7e1b9885b17e8",
+      "files": [
+        {
+          "path": "licenses/ocr-core/leptonica/leptonica-license.txt",
+          "source": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt",
+          "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+        }
+      ]
+    },
+    {
+      "name": "libjpeg",
+      "commit": "6c0fcb8ddee365e7abc4d332662b06900612e923",
+      "files": [
+        {
+          "path": "licenses/ocr-core/libjpeg/README",
+          "source": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README",
+          "sha256": "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1"
+        }
+      ]
+    },
+    {
+      "name": "libpng",
+      "commit": "a37d4836519517bdce6cb9d956092321eca3e73b",
+      "files": [
+        {
+          "path": "licenses/ocr-core/libpng/LICENSE",
+          "source": "https://raw.githubusercontent.com/glennrp/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE",
+          "sha256": "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b"
+        }
+      ]
+    },
+    {
+      "name": "libtiff",
+      "commit": "b51bb157123264e26d34c09cc673d213aea61fc7",
+      "files": [
+        {
+          "path": "licenses/ocr-core/libtiff/COPYRIGHT",
+          "source": "https://raw.githubusercontent.com/libsdl-org/libtiff/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT",
+          "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+        }
+      ]
+    },
+    {
+      "name": "libwebp",
+      "commit": "20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c",
+      "files": [
+        {
+          "path": "licenses/ocr-core/libwebp/COPYING",
+          "source": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        {
+          "path": "licenses/ocr-core/libwebp/PATENTS",
+          "source": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS",
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+        }
+      ]
+    },
+    {
+      "name": "openlibm",
+      "commit": "ae2d91698508701c83cab83714d42a1146dccf85",
+      "files": [
+        {
+          "path": "licenses/ocr-core/openlibm/LICENSE.md",
+          "source": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md",
+          "sha256": "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17"
+        }
+      ]
+    },
+    {
+      "name": "tesseract",
+      "commit": "2a9c1c49c360462733c386d2a44fcd22c4e21411",
+      "files": [
+        {
+          "path": "licenses/ocr-core/tesseract/LICENSE",
+          "source": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "zlib",
+      "commit": "21767c654d31d2dccdde4330529775c6c5fd5389",
+      "files": [
+        {
+          "path": "licenses/ocr-core/zlib/README",
+          "source": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README",
+          "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd"
+        }
+      ]
+    },
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "declared_license": "Apache-2.0",
+      "files": [
+        {
+          "path": "licenses/ocr-npm/tesseract.js/LICENSE.md",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ]
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "declared_license": "Apache-2.0",
+      "files": [
+        {
+          "path": "licenses/ocr-npm/tesseract.js-core/LICENSE",
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        }
+      ]
+    },
+    {
+      "name": "tessdata_fast",
+      "commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "declared_license": "Apache-2.0",
+      "files": [
+        {
+          "path": "licenses/ocr-models/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "Emscripten and bundled C/C++ runtime",
+      "version": "4.0.15",
+      "source": "https://github.com/naptha/tesseract.js-core/blob/acffef2b66eb44a31df297e11d905f4b39001068/build-with-docker.sh",
+      "files": [
+        {
+          "path": "licenses/ocr-toolchain/emscripten/LICENSE",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/LICENSE",
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "licenses/ocr-toolchain/emscripten/AUTHORS",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/AUTHORS",
+          "sha256": "56f7df65203d4858dac19cafe3a84a8c49abaff56b67d32d2d463d5fef6e440b"
+        },
+        {
+          "path": "licenses/ocr-toolchain/emscripten/system/lib/libc/musl/COPYRIGHT",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/system/lib/libc/musl/COPYRIGHT",
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "licenses/ocr-toolchain/emscripten/system/lib/libcxx/LICENSE.TXT",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/system/lib/libcxx/LICENSE.TXT",
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+        },
+        {
+          "path": "licenses/ocr-toolchain/emscripten/system/lib/libcxxabi/LICENSE.TXT",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/system/lib/libcxxabi/LICENSE.TXT",
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+        },
+        {
+          "path": "licenses/ocr-toolchain/emscripten/system/lib/compiler-rt/LICENSE.TXT",
+          "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/system/lib/compiler-rt/LICENSE.TXT",
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        }
+      ]
+    }
+  ],
+  "notes": "Browser dependencies use the upstream worker lock, not the local npm resolver. Only non-SIMD LSTM embedded-WASM core shipped. Upstream openlibm LGPL test files are not shipped. Conservative dependency notices are retained."
+}
